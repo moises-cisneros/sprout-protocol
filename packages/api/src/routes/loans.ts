@@ -43,4 +43,10 @@ router.post(
     loanController.repayLoan
 );
 
+// Get Celestia data availability history for a wallet
+router.get(
+    '/celestia/history/:walletAddress',
+    loanController.getCelestiaHistory
+);
+
 export default router;

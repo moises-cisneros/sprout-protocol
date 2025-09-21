@@ -106,6 +106,50 @@ export const adminAuthSchema = z.object({
   }),
 });
 
+// Webhook schemas
+export const webhookSubscriptionSchema = z.object({
+  body: z.object({
+    url: z.string()
+      .url('Invalid URL format')
+      .refine(url => url.startsWith('https://'), 'Webhook URL must use HTTPS'),
+    events: z.array(z.string())
+      .min(1, 'At least one event must be specified')
+      .refine(events => events.every(event => [
+        'loan.created',
+        'loan.disbursed', 
+        'loan.repaid',
+        'loan.liquidated',
+        'collateral.deposited',
+        'collateral.released',
+        'liquidity.added',
+        'liquidity.removed',
+        'interest.paid',
+        'credit.score.updated',
+        'reputation.data.submitted'
+      ].includes(event)), 'Invalid event types'),
+    secret: z.string()
+      .min(8, 'Secret must be at least 8 characters')
+      .optional(),
+  }),
+});
+
+export const webhookTestSchema = z.object({
+  body: z.object({
+    url: z.string()
+      .url('Invalid URL format'),
+    secret: z.string()
+      .min(8, 'Secret must be at least 8 characters')
+      .optional(),
+  }),
+});
+
+export const webhookIdSchema = z.object({
+  params: z.object({
+    id: z.string()
+      .min(1, 'Webhook ID is required'),
+  }),
+});
+
 // Common validation types
 export type GenerateNonceRequest = z.infer<typeof generateNonceSchema>;
 export type VerifySignatureRequest = z.infer<typeof verifySignatureSchema>;
@@ -116,3 +160,6 @@ export type PaginationRequest = z.infer<typeof paginationSchema>;
 export type AdminMetricsRequest = z.infer<typeof adminMetricsQuerySchema>;
 export type CreditScoreRefreshRequest = z.infer<typeof creditScoreRefreshSchema>;
 export type AdminAuthRequest = z.infer<typeof adminAuthSchema>;
+export type WebhookSubscriptionRequest = z.infer<typeof webhookSubscriptionSchema>;
+export type WebhookTestRequest = z.infer<typeof webhookTestSchema>;
+export type WebhookIdRequest = z.infer<typeof webhookIdSchema>;

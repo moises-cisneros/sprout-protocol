@@ -12,11 +12,14 @@ datasource db {
 }
 
 model User {
-    id            String   @id @default(cuid())
-    walletAddress String   @unique
-    nonce         String?
-    createdAt     DateTime @default(now())
-    updatedAt     DateTime @updatedAt
+    id                 String   @id @default(cuid())
+    walletAddress      String   @unique
+    nonce              String?
+    creditScore        Int?     @default(500) // Current credit score
+    lastCreditUpdate   DateTime?
+    maxLoanAmount      Decimal? @db.Decimal(18, 6) // Maximum loan amount based on credit score
+    createdAt          DateTime @default(now())
+    updatedAt          DateTime @updatedAt
 
     // Relations
     creditScores CreditScore[]
@@ -47,23 +50,40 @@ enum LoanStatus {
     REPAID
     DEFAULTED
     CANCELLED
+    OVERDUE
+    PENDING_LIQUIDATION
+    LIQUIDATED
 }
 
 model Loan {
-    id               String     @id @default(cuid())
-    userId           String
-    amount           Decimal    @db.Decimal(18, 6) // Amount in tokens
-    collateralAmount Decimal    @db.Decimal(18, 6) // Collateral amount
-    collateralToken  String // Token address for collateral
-    interestRate     Decimal    @db.Decimal(5, 4) // Interest rate as decimal (e.g., 0.0500 for 5%)
-    duration         Int // Loan duration in days
-    status           LoanStatus @default(PENDING)
-    txHash           String? // Transaction hash when loan is created on-chain
-    approvedAt       DateTime?
-    repaidAt         DateTime?
-    defaultedAt      DateTime?
-    createdAt        DateTime   @default(now())
-    updatedAt        DateTime   @updatedAt
+    id                       String     @id @default(cuid())
+    userId                   String
+    blockchainLoanId         Int? @unique // ID of the loan on the blockchain
+    amount                   Decimal    @db.Decimal(18, 6) // Amount in tokens
+    collateralAmount         Decimal    @db.Decimal(18, 6) // Collateral amount
+    collateralToken          String // Token address for collateral
+    interestRate             Decimal    @db.Decimal(5, 4) // Interest rate as decimal (e.g., 0.0500 for 5%)
+    duration                 Int // Loan duration in days
+    status                   LoanStatus @default(PENDING)
+    dueDate                  DateTime? // When the loan is due
+    repaidAmount             Decimal?   @db.Decimal(18, 6) @default(0) // Amount already repaid
+    
+    // Transaction hashes
+    txHash                   String? // Transaction hash when loan is created on-chain
+    transactionHash          String? // General transaction hash field
+    disbursementTxHash       String? // Transaction hash when loan is disbursed
+    liquidationTxHash        String? // Transaction hash when loan is liquidated
+    
+    // Timestamps
+    approvedAt               DateTime?
+    disbursedAt              DateTime?
+    repaidAt                 DateTime?
+    defaultedAt              DateTime?
+    overdueAt                DateTime?
+    markedForLiquidationAt   DateTime?
+    liquidatedAt             DateTime?
+    createdAt                DateTime   @default(now())
+    updatedAt                DateTime   @updatedAt
 
     // Relations
     user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -72,6 +92,8 @@ model Loan {
     @@index([userId])
     @@index([status])
     @@index([createdAt])
+    @@index([dueDate])
+    @@index([blockchainLoanId])
     @@map("loans")
 }
 

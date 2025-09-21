@@ -31,7 +31,7 @@ export class CelestiaService {
   /**
    * Submit data to Celestia for data availability
    */
-  async submitData(data: any, dataType: string): Promise<CelestiaSubmissionResult> {
+  async submitData(data: any): Promise<CelestiaSubmissionResult> {
     try {
       if (!this.nodeUrl || !this.namespaceId) {
         throw new AppError('Celestia configuration missing', 500);
@@ -178,7 +178,7 @@ export class CelestiaService {
       hash: this.hashData(creditScoreData),
     };
 
-    return this.submitData(dataPackage, 'credit_score');
+    return this.submitData(dataPackage);
   }
 
   /**
@@ -196,7 +196,7 @@ export class CelestiaService {
       hash: this.hashData(applicationData),
     };
 
-    return this.submitData(dataPackage, 'loan_application');
+    return this.submitData(dataPackage);
   }
 
   /**
@@ -214,7 +214,7 @@ export class CelestiaService {
       hash: this.hashData(repaymentData),
     };
 
-    return this.submitData(dataPackage, 'loan_repayment');
+    return this.submitData(dataPackage);
   }
 
   /**
@@ -261,6 +261,227 @@ export class CelestiaService {
       return response.data;
     } catch (error) {
       throw new AppError('Failed to get namespace info', 500);
+    }
+  }
+
+  /**
+   * Submit loan disbursement data to Celestia
+   */
+  async submitLoanDisbursement(loanId: number, data: any): Promise<CelestiaSubmissionResult> {
+    return this.submitData({
+      ...data,
+      type: 'loan_disbursement',
+      loanId
+    });
+  }
+
+  /**
+   * Submit loan liquidation data to Celestia
+   */
+  async submitLoanLiquidation(loanId: number, data: any): Promise<CelestiaSubmissionResult> {
+    return this.submitData({
+      ...data,
+      type: 'loan_liquidation',
+      loanId
+    });
+  }
+
+  /**
+   * Submit reputation update data to Celestia
+   */
+  async submitReputationUpdate(userAddress: string, data: any): Promise<CelestiaSubmissionResult> {
+    return this.submitData({
+      ...data,
+      type: 'reputation_update',
+      userAddress
+    });
+  }
+
+  // ===== MÉTODOS ESPECÍFICOS PARA EL DIAGRAMA DE FLUJO =====
+
+  /**
+   * Fase 1: Sube hash del estado crediticio (Merkle root) a Celestia
+   * Se ejecuta después del cálculo de score crediticio
+   */
+  async submitCreditStateHash(
+    walletAddress: string,
+    creditScore: number,
+    creditData: any
+  ): Promise<{hash: string, celestiaResult: CelestiaSubmissionResult}> {
+    // Crear Merkle root del estado crediticio
+    const merkleData = {
+      walletAddress,
+      creditScore,
+      timestamp: Date.now(),
+      transactionHistory: creditData.transactionHistory || [],
+      defiInteractions: creditData.defiInteractions || [],
+      liquidityScore: creditData.liquidityScore || 0,
+      riskFactors: creditData.riskFactors || {}
+    };
+
+    const merkleRoot = this.createMerkleRoot(merkleData);
+    
+    const dataPackage = {
+      type: 'credit_state_hash',
+      walletAddress,
+      creditScore,
+      merkleRoot,
+      timestamp: Date.now(),
+      phase: 'loan_application'
+    };
+
+    const celestiaResult = await this.submitData(dataPackage);
+    
+    return {
+      hash: merkleRoot,
+      celestiaResult
+    };
+  }
+
+  /**
+   * Fase 3: Sube nuevo hash de reputación después de eventos de préstamo
+   */
+  async submitReputationStateHash(
+    walletAddress: string,
+    loanId: string,
+    eventType: 'loan_disbursed' | 'loan_repaid' | 'loan_liquidated',
+    reputationScore: number,
+    eventData: any
+  ): Promise<{hash: string, celestiaResult: CelestiaSubmissionResult}> {
+    // Crear Merkle root del estado de reputación
+    const merkleData = {
+      walletAddress,
+      loanId,
+      eventType,
+      reputationScore,
+      timestamp: Date.now(),
+      loanAmount: eventData.loanAmount || 0,
+      paymentHistory: eventData.paymentHistory || [],
+      liquidationReason: eventData.liquidationReason || null
+    };
+
+    const merkleRoot = this.createMerkleRoot(merkleData);
+    
+    const dataPackage = {
+      type: 'reputation_state_hash',
+      walletAddress,
+      loanId,
+      eventType,
+      reputationScore,
+      merkleRoot,
+      timestamp: Date.now(),
+      phase: eventType
+    };
+
+    const celestiaResult = await this.submitData(dataPackage);
+    
+    return {
+      hash: merkleRoot,
+      celestiaResult
+    };
+  }
+
+  /**
+   * Fase 4: Sube hash del nuevo estado después de liquidaciones automáticas
+   */
+  async submitLiquidationStateHash(
+    loanId: string,
+    walletAddress: string,
+    liquidationData: any
+  ): Promise<{hash: string, celestiaResult: CelestiaSubmissionResult}> {
+    const merkleData = {
+      loanId,
+      walletAddress,
+      liquidationReason: 'overdue_payment',
+      overduedays: liquidationData.overduedays,
+      collateralAmount: liquidationData.collateralAmount,
+      newReputationScore: liquidationData.newReputationScore,
+      timestamp: Date.now(),
+      automated: true
+    };
+
+    const merkleRoot = this.createMerkleRoot(merkleData);
+    
+    const dataPackage = {
+      type: 'liquidation_state_hash',
+      loanId,
+      walletAddress,
+      merkleRoot,
+      liquidationData: merkleData,
+      timestamp: Date.now(),
+      phase: 'automated_liquidation'
+    };
+
+    const celestiaResult = await this.submitData(dataPackage);
+    
+    return {
+      hash: merkleRoot,
+      celestiaResult
+    };
+  }
+
+  /**
+   * Crear Merkle root de los datos
+   */
+  private createMerkleRoot(data: any): string {
+    // Serializar datos de forma determinística
+    const serializedData = JSON.stringify(data, Object.keys(data).sort());
+    
+    // Crear hash SHA-256
+    return crypto.createHash('sha256')
+      .update(serializedData)
+      .digest('hex');
+  }
+
+  /**
+   * Verificar integridad de un hash en Celestia
+   */
+  async verifyCelestiaHash(
+    height: number,
+    expectedHash: string,
+    dataType: string
+  ): Promise<boolean> {
+    try {
+      const retrievedData = await this.retrieveData(height);
+      const parsedData = JSON.parse(retrievedData.data);
+      
+      if (parsedData.type !== dataType) {
+        return false;
+      }
+      
+      // Verificar que el hash coincida
+      return parsedData.merkleRoot === expectedHash;
+    } catch (error) {
+      console.error('Error verifying Celestia hash:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Obtener historial de hashes de crédito para una wallet
+   */
+  async getCreditHashHistory(_walletAddress: string): Promise<any[]> {
+    try {
+      // En un entorno real, esto haría una consulta más sofisticada
+      // Por ahora retornamos un array vacío como placeholder
+      return [];
+    } catch (error) {
+      console.error('Error getting credit hash history:', error);
+      return [];
+    }
+  }
+
+  /**
+   * Obtener historial de hashes de reputación para una wallet
+   */
+  async getReputationHashHistory(_walletAddress: string): Promise<any[]> {
+    try {
+      // En un entorno real, esto haría una consulta más sofisticada
+      // Por ahora retornamos un array vacío como placeholder
+      return [];
+    } catch (error) {
+      console.error('Error getting reputation hash history:', error);
+      return [];
     }
   }
 }

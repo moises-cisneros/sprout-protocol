@@ -20,8 +20,14 @@ interface Config {
     };
     blockchain: {
         polygonRpcUrl: string;
+        mantleRpcUrl: string;
+        mantleChainId: number;
         privateKey: string;
         contractAddress: string;
+        sproutMainAddress: string;
+        sproutPoolAddress: string;
+        sproutReputationAddress: string;
+        usdtAddress: string;
     };
     celestia: {
         nodeUrl: string;
@@ -54,8 +60,14 @@ const config: Config = {
     },
     blockchain: {
         polygonRpcUrl: process.env.POLYGON_RPC_URL || 'https://polygon-rpc.com',
+        mantleRpcUrl: process.env.MANTLE_RPC_URL || 'https://rpc.testnet.mantle.xyz',
+        mantleChainId: parseInt(process.env.MANTLE_CHAIN_ID || '5001', 10),
         privateKey: process.env.PRIVATE_KEY || '',
         contractAddress: process.env.SMART_CONTRACT_ADDRESS || '',
+        sproutMainAddress: process.env.SPROUT_MAIN_ADDRESS || '',
+        sproutPoolAddress: process.env.SPROUT_POOL_ADDRESS || '',
+        sproutReputationAddress: process.env.SPROUT_REPUTATION_ADDRESS || '',
+        usdtAddress: process.env.USDT_ADDRESS_MANTLE || '',
     },
     celestia: {
         nodeUrl: process.env.CELESTIA_NODE_URL || '',

@@ -23,7 +23,7 @@ export class LoanController {
      */
     applyForLoan = asyncHandler(async (req: Request, res: Response) => {
         const userId = req.user?.userId;
-        const { amount, collateralAmount, collateralToken, duration } = req.body;
+        const { amount, collateralAmount, collateralToken, duration, walletAddress } = req.body;
 
         if (!userId) {
             throw new AppError('User not authenticated', 401);
@@ -35,7 +35,10 @@ export class LoanController {
             throw new AppError('Invalid collateral token address', 400);
         }
 
-        // Calculate interest rate based on credit score and loan parameters
+        // ===== FASE 1 DEL DIAGRAMA: Consulta historial crediticio y calcula Score =====
+        console.log(`🔍 Starting loan application process for wallet: ${walletAddress}`);
+
+        // Get user's credit score
         const user = await prisma.user.findUnique({
             where: { id: userId },
         });
@@ -44,7 +47,7 @@ export class LoanController {
             throw new AppError('User not found', 404);
         }
 
-        // Get user's credit score
+        // Calculate credit score and get analysis
         let creditScore = await this.creditScoringService.getLatestCreditScore(userId);
         if (!creditScore) {
             const calculation = await this.creditScoringService.calculateCreditScore(
@@ -57,6 +60,11 @@ export class LoanController {
             };
         }
 
+        // Check eligibility based on credit analysis
+        if (creditScore.score < 400) {
+            throw new AppError('Credit score too low for loan approval. Minimum score: 400', 403);
+        }
+
         // Calculate interest rate based on credit score (5% - 20% APR)
         const interestRate = this.calculateInterestRate(creditScore.score, duration);
 
@@ -67,6 +75,43 @@ export class LoanController {
 
         if (collateralRatio < 1.2) {
             throw new AppError('Insufficient collateral. Minimum 120% collateral ratio required', 400);
+        }
+
+        // ===== FASE 1 CONTINUACIÓN: Sube hash del estado crediticio a Celestia =====
+        let celestiaHash: string | undefined;
+        let celestiaHeight: number | undefined;
+        let celestiaCommitment: string | undefined;
+
+        try {
+            console.log(`📡 Submitting credit state hash to Celestia for loan application`);
+            
+            const creditData = {
+                userId,
+                walletAddress: user.walletAddress,
+                creditScore: creditScore.score,
+                loanAmount,
+                collateralRatio,
+                requestedDuration: duration
+            };
+
+            const celestiaResult = await this.celestiaService.submitCreditStateHash(
+                user.walletAddress,
+                creditScore.score,
+                creditData
+            );
+
+            celestiaHash = celestiaResult.hash;
+            celestiaHeight = celestiaResult.celestiaResult.height;
+            celestiaCommitment = celestiaResult.celestiaResult.commitment;
+
+            console.log(`✅ Credit state hash submitted to Celestia:`, {
+                hash: celestiaHash,
+                height: celestiaHeight,
+                commitment: celestiaCommitment
+            });
+
+        } catch (celestiaError) {
+            console.warn(`⚠️ Failed to submit to Celestia (continuing with loan application):`, celestiaError);
         }
 
         // Create loan application
@@ -92,6 +137,7 @@ export class LoanController {
                 collateralToken,
                 interestRate,
                 duration,
+                celestiaHash, // Incluir referencia al hash de estado crediticio
                 timestamp: Date.now(),
             });
         } catch (error) {
@@ -112,6 +158,17 @@ export class LoanController {
                     status: loan.status,
                     createdAt: loan.createdAt,
                 },
+                creditAnalysis: {
+                    score: creditScore.score,
+                    approved: true,
+                    reasons: ['Credit score meets minimum requirements', 'Sufficient collateral provided']
+                },
+                celestiaData: celestiaHash ? {
+                    hash: celestiaHash,
+                    height: celestiaHeight,
+                    commitment: celestiaCommitment,
+                    message: 'Credit state hash stored in Celestia for transparency'
+                } : undefined,
                 estimatedApprovalTime: '2-24 hours',
             },
         });
@@ -380,4 +437,56 @@ export class LoanController {
 
         return Math.min(0.25, baseRate * durationMultiplier); // Cap at 25%
     }
+
+    /**
+     * Get Celestia DA history for a wallet
+     * GET /api/loans/celestia/history/:walletAddress
+     */
+    getCelestiaHistory = asyncHandler(async (req: Request, res: Response) => {
+        const { walletAddress } = req.params;
+        
+        if (!walletAddress) {
+            throw new AppError('Wallet address is required', 400);
+        }
+
+        try {
+            console.log(`📡 Fetching Celestia history for wallet: ${walletAddress}`);
+
+            // Get both credit and reputation history from Celestia
+            const [creditHistory, reputationHistory] = await Promise.all([
+                this.celestiaService.getCreditHashHistory(walletAddress),
+                this.celestiaService.getReputationHashHistory(walletAddress)
+            ]);
+
+            // Combine and sort by timestamp (most recent first)
+            const combinedHistory = [
+                ...creditHistory.map(item => ({
+                    ...item,
+                    type: 'credit_state' as const,
+                    timestamp: new Date().toISOString() // In real implementation, get from Celestia
+                })),
+                ...reputationHistory.map(item => ({
+                    ...item,
+                    type: 'reputation_state' as const,
+                    timestamp: new Date().toISOString() // In real implementation, get from Celestia
+                }))
+            ].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+
+            res.status(200).json({
+                success: true,
+                data: {
+                    walletAddress,
+                    totalRecords: combinedHistory.length,
+                    creditRecords: creditHistory.length,
+                    reputationRecords: reputationHistory.length,
+                    history: combinedHistory,
+                    message: 'Celestia data availability history retrieved successfully'
+                }
+            });
+
+        } catch (error) {
+            console.error('Error fetching Celestia history:', error);
+            throw new AppError('Failed to fetch Celestia history', 500);
+        }
+    });
 }

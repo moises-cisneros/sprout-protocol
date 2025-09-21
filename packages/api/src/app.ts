@@ -1,8 +1,7 @@
-import express, { Application, Request, Response, NextFunction } from 'express';
+import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
-import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 
 import config from '@/config';
@@ -11,6 +10,8 @@ import authRoutes from '@/routes/auth';
 import userRoutes from '@/routes/user';
 import loanRoutes from '@/routes/loans';
 import adminRoutes from '@/routes/admin';
+import webhookRoutes from '@/routes/webhooks';
+import { setupSwagger } from '@/docs/swagger';
 
 class App {
     public app: Application;
@@ -19,6 +20,7 @@ class App {
         this.app = express();
         this.initializeMiddlewares();
         this.initializeRoutes();
+        this.initializeSwagger();
         this.initializeErrorHandling();
     }
 
@@ -72,18 +74,14 @@ class App {
         this.app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
         // Compression middleware
-        this.app.use(compression());
-
-        // Logging middleware
-        this.app.use(morgan(config.nodeEnv === 'production' ? 'combined' : 'dev'));
-
+        this.app.use(compression() as unknown as express.RequestHandler);
         // Trust proxy for rate limiting behind reverse proxy
         this.app.set('trust proxy', 1);
     }
 
     private initializeRoutes(): void {
         // Health check endpoint
-        this.app.get('/health', (req: Request, res: Response) => {
+        this.app.get('/health', (_: Request, res: Response) => {
             res.status(200).json({
                 status: 'OK',
                 timestamp: new Date().toISOString(),
@@ -97,15 +95,20 @@ class App {
         this.app.use('/api/user', userRoutes);
         this.app.use('/api/loans', loanRoutes);
         this.app.use('/api/admin', adminRoutes);
+        this.app.use('/api/webhooks', webhookRoutes);
 
         // Root endpoint
-        this.app.get('/', (req: Request, res: Response) => {
+        this.app.get('/', (_: Request, res: Response) => {
             res.json({
                 message: 'Sprout Protocol API',
                 version: '1.0.0',
-                documentation: '/api/docs',
+                documentation: '/api-docs',
             });
         });
+    }
+
+    private initializeSwagger(): void {
+        setupSwagger(this.app);
     }
 
     private initializeErrorHandling(): void {
