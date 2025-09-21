@@ -106,3 +106,4 @@ describe('WalletConnect', () => {
     expect(mockDisconnectWallet).toHaveBeenCalledTimes(1)
   })
 })
+

@@ -1,37 +1,34 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
 import { useWallet } from "@/contexts/WalletContext"
-import { Wallet, ChevronDown } from "lucide-react"
+import { Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { WalletConnect } from "@/components/WalletConnect"
 
 export default function AppWalletButton() {
-    const { account, isConnected } = useWallet()
-    const [open, setOpen] = useState(false)
+    const { account, isConnected, connectWallet, disconnectWallet, isConnecting } = useWallet()
 
     const short = account ? `${account.slice(0, 6)}...${account.slice(-4)}` : null
 
     return (
-        <div className="fixed top-4 right-4 z-50">
+        <div className="relative">
             <div className="flex items-center space-x-2">
-                <Button
-                    onClick={() => setOpen((s) => !s)}
-                    className="flex items-center space-x-2 bg-white/90 shadow-sm border"
-                >
-                    <Wallet className="w-4 h-4" />
-                    <span className="text-sm font-medium">
-                        {isConnected ? short : "Connect"}
-                    </span>
-                    <ChevronDown className="w-3 h-3" />
-                </Button>
+                {!isConnected ? (
+                    <Button
+                        onClick={connectWallet}
+                        className="flex items-center space-x-2 bg-secondary text-secondary-foreground shadow-sm border border-transparent hover:scale-[1.02] transition-transform"
+                        disabled={isConnecting}
+                    >
+                        <Wallet className="w-4 h-4" />
+                        <span className="text-sm font-medium">{isConnecting ? 'Conectando...' : 'Conectar'}</span>
+                    </Button>
+                ) : (
+                    <div className="flex items-center space-x-2">
+                        <div className="px-3 py-1 bg-green-100 rounded text-sm">{short}</div>
+                        <Button variant="outline" size="sm" onClick={disconnectWallet}>Desconectar</Button>
+                    </div>
+                )}
             </div>
-
-            {open && (
-                <div className="mt-2 w-80">
-                    <WalletConnect />
-                </div>
-            )}
         </div>
     )
 }

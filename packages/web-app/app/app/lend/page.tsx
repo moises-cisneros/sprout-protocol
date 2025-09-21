@@ -412,3 +412,4 @@ export default function LendPage() {
     </div>
   )
 }
+

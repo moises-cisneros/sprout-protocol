@@ -23,10 +23,10 @@ export function WalletConnect() {
               <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                 <Wallet className="w-5 h-5 text-green-600" />
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-900">Connected</p>
-                <p className="text-xs text-gray-500 font-mono">{formatAddress(account)}</p>
-              </div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Conectado</p>
+                    <p className="text-xs text-gray-500 font-mono">{formatAddress(account)}</p>
+                  </div>
             </div>
             <Button
               variant="outline"
@@ -51,9 +51,9 @@ export function WalletConnect() {
               <Wallet className="w-8 h-8 text-blue-600" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">Connect Your Wallet</h3>
+              <h3 className="text-lg font-semibold text-gray-900">Conecta tu Wallet</h3>
               <p className="text-sm text-gray-600 mt-1">
-                Connect your MetaMask wallet to access Sprout Protocol
+                Conecta tu wallet (por ejemplo MetaMask) para acceder a Sprout Protocol
               </p>
             </div>
             <Button
@@ -64,12 +64,12 @@ export function WalletConnect() {
               {isConnecting ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Connecting...
+                  Conectando...
                 </>
               ) : (
                 <>
                   <Wallet className="w-4 h-4 mr-2" />
-                  Connect Wallet
+                  Conectar Wallet
                 </>
               )}
             </Button>
@@ -86,17 +86,18 @@ export function WalletConnect() {
 
       <div className="text-center">
         <p className="text-xs text-gray-500">
-          Don't have MetaMask?{' '}
+          ¿No tienes MetaMask?{' '}
           <a
             href="https://metamask.io/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#006D77] hover:underline"
           >
-            Install it here
+            Instálalo aquí
           </a>
         </p>
       </div>
     </div>
   )
 }
+

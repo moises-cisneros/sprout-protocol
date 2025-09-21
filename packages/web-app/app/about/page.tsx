@@ -22,11 +22,11 @@ export default function AboutPage() {
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-6xl font-bold text-[#333333] mb-6">
-            About Sprout Protocol
+            Acerca de Sprout Protocol
           </h1>
           <p className="text-xl md:text-2xl text-[#333333]/80 mb-8 max-w-4xl mx-auto">
-            Revolutionizing micro-lending through decentralized finance, built on EVM + Celestia for
-            transparent, secure, and accessible financial services.
+            Revolucionando el microlending a través de las finanzas descentralizadas, construido sobre EVM + Celestia para
+            servicios financieros transparentes, seguros y accesibles.
           </p>
         </div>
 
@@ -34,11 +34,11 @@ export default function AboutPage() {
         <div className="mb-16">
           <Card className="bg-[#006D77] text-white">
             <CardContent className="p-12 text-center">
-              <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
+              <h2 className="text-3xl font-bold mb-6">Nuestra misión</h2>
               <p className="text-xl opacity-90 max-w-4xl mx-auto">
-                To democratize access to credit by leveraging on-chain reputation and behavior,
-                enabling anyone with a digital wallet to access micro-loans without traditional
-                banking barriers.
+                Democratizar el acceso al crédito aprovechando la reputación y el comportamiento on-chain,
+                permitiendo que cualquier persona con una wallet digital acceda a micropréstamos sin las barreras
+                de la banca tradicional.
               </p>
             </CardContent>
           </Card>
@@ -51,10 +51,10 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-[#006D77] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-[#333333] mb-2">Decentralized Security</h3>
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Seguridad descentralizada</h3>
               <p className="text-[#333333]/70">
-                Built on EVM-compatible blockchains with Celestia for data availability,
-                ensuring maximum security and transparency.
+                Construido sobre blockchains compatibles con EVM y Celestia para disponibilidad de datos,
+                garantizando máxima seguridad y transparencia.
               </p>
             </CardContent>
           </Card>
@@ -64,10 +64,10 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-[#FF6B35] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-[#333333] mb-2">Instant Access</h3>
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Acceso instantáneo</h3>
               <p className="text-[#333333]/70">
-                Get approved for micro-loans in minutes using your on-chain reputation
-                instead of traditional credit checks.
+                Obtén aprobación para micropréstamos en minutos usando tu reputación on-chain
+                en lugar de verificaciones crediticias tradicionales.
               </p>
             </CardContent>
           </Card>
@@ -77,10 +77,10 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-[#8DD3C7] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Globe className="w-8 h-8 text-[#333333]" />
               </div>
-              <h3 className="text-xl font-semibold text-[#333333] mb-2">Global Access</h3>
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Acceso global</h3>
               <p className="text-[#333333]/70">
-                Available to anyone with an internet connection and a digital wallet,
-                breaking down geographical barriers.
+                Disponible para cualquier persona con conexión a internet y una wallet digital,
+                eliminando barreras geográficas.
               </p>
             </CardContent>
           </Card>
@@ -88,15 +88,15 @@ export default function AboutPage() {
 
         {/* How It Works */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">How It Works</h2>
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Cómo funciona</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-[#006D77] rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-white">1</span>
               </div>
-              <h3 className="text-lg font-semibold text-[#333333] mb-2">Connect Wallet</h3>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Conecta tu wallet</h3>
               <p className="text-[#333333]/70 text-sm">
-                Connect your Ethereum wallet to access the protocol
+                Conecta tu wallet de Ethereum para acceder al protocolo
               </p>
             </div>
 
@@ -104,9 +104,9 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-[#FF6B35] rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-white">2</span>
               </div>
-              <h3 className="text-lg font-semibold text-[#333333] mb-2">Get Scored</h3>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Obtén tu puntuación</h3>
               <p className="text-[#333333]/70 text-sm">
-                Our algorithm analyzes your on-chain behavior and assigns a credit score
+                Nuestro algoritmo analiza tu comportamiento on-chain y asigna una puntuación crediticia
               </p>
             </div>
 
@@ -114,9 +114,9 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-[#8DD3C7] rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-[#333333]">3</span>
               </div>
-              <h3 className="text-lg font-semibold text-[#333333] mb-2">Request Loan</h3>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Solicita un préstamo</h3>
               <p className="text-[#333333]/70 text-sm">
-                Request a micro-loan up to your credit limit with 20% collateral
+                Solicita un micropréstamo hasta tu límite de crédito con 20% de colateral
               </p>
             </div>
 
@@ -124,9 +124,9 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl font-bold text-white">4</span>
               </div>
-              <h3 className="text-lg font-semibold text-[#333333] mb-2">Get Funded</h3>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Recibe fondos</h3>
               <p className="text-[#333333]/70 text-sm">
-                Receive your loan instantly and start building your credit history
+                Recibe tu préstamo al instante y comienza a construir tu historial crediticio
               </p>
             </div>
           </div>
@@ -134,16 +134,16 @@ export default function AboutPage() {
 
         {/* Technology Stack */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Technology Stack</h2>
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Tecnologías</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="bg-white border-none shadow-lg">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Lock className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#333333] mb-2">EVM Compatible</h3>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Compatible con EVM</h3>
                 <p className="text-[#333333]/70 text-sm">
-                  Built on Ethereum-compatible blockchains for maximum compatibility
+                  Construido sobre blockchains compatibles con Ethereum para máxima compatibilidad
                 </p>
               </CardContent>
             </Card>
@@ -153,9 +153,9 @@ export default function AboutPage() {
                 <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Globe className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#333333] mb-2">Celestia Integration</h3>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Integración con Celestia</h3>
                 <p className="text-[#333333]/70 text-sm">
-                  Leveraging Celestia for data availability and modular blockchain architecture
+                  Aprovechando Celestia para disponibilidad de datos y arquitectura blockchain modular
                 </p>
               </CardContent>
             </Card>
@@ -165,9 +165,9 @@ export default function AboutPage() {
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <TrendingUp className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#333333] mb-2">Smart Contracts</h3>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Contratos inteligentes</h3>
                 <p className="text-[#333333]/70 text-sm">
-                  Automated lending and borrowing through audited smart contracts
+                  Préstamos y endeudamiento automatizados mediante contratos inteligentes auditados
                 </p>
               </CardContent>
             </Card>
@@ -176,15 +176,15 @@ export default function AboutPage() {
 
         {/* Benefits */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Why Choose Sprout?</h2>
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">¿Por qué elegir Sprout?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-6">
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">No Credit History Required</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">No se requiere historial crediticio</h3>
                   <p className="text-[#333333]/70">
-                    Your on-chain behavior serves as your credit history
+                    Tu comportamiento on-chain funciona como tu historial crediticio
                   </p>
                 </div>
               </div>
@@ -192,9 +192,9 @@ export default function AboutPage() {
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Transparent & Fair</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Transparente y justo</h3>
                   <p className="text-[#333333]/70">
-                    All transactions and scoring algorithms are transparent and verifiable
+                    Todas las transacciones y algoritmos de puntuación son transparentes y verificables
                   </p>
                 </div>
               </div>
@@ -202,9 +202,9 @@ export default function AboutPage() {
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Low Collateral Requirements</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Bajos requisitos de colateral</h3>
                   <p className="text-[#333333]/70">
-                    Only 20% collateral required, much lower than traditional DeFi protocols
+                    Solo se requiere 20% de colateral, mucho menos que los protocolos DeFi tradicionales
                   </p>
                 </div>
               </div>
@@ -214,9 +214,9 @@ export default function AboutPage() {
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Instant Approval</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Aprobación instantánea</h3>
                   <p className="text-[#333333]/70">
-                    Get approved for loans in minutes, not days or weeks
+                    Obtén aprobación para préstamos en minutos, no en días o semanas
                   </p>
                 </div>
               </div>
@@ -224,9 +224,9 @@ export default function AboutPage() {
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Global Access</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Acceso global</h3>
                   <p className="text-[#333333]/70">
-                    Available to anyone with an internet connection and digital wallet
+                    Disponible para cualquiera con conexión a internet y una wallet digital
                   </p>
                 </div>
               </div>
@@ -234,9 +234,9 @@ export default function AboutPage() {
               <div className="flex items-start space-x-4">
                 <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Build Credit History</h3>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Construye historial crediticio</h3>
                   <p className="text-[#333333]/70">
-                    Every successful repayment improves your credit score and loan limits
+                    Cada reembolso exitoso mejora tu puntuación crediticia y límites de préstamo
                   </p>
                 </div>
               </div>
@@ -246,50 +246,50 @@ export default function AboutPage() {
 
         {/* Stats Section */}
         <div className="bg-[#006D77] rounded-2xl p-8 md:p-12 text-white mb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Protocol Statistics</h2>
+            <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Estadísticas del protocolo</h2>
             <p className="text-xl opacity-90">
-              Growing ecosystem of users and lenders
+              Ecosistema creciente de usuarios y prestamistas
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-[#8DD3C7] mb-2">1,250+</div>
-              <div className="text-lg opacity-90">Active Users</div>
+              <div className="text-lg opacity-90">Usuarios activos</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-[#8DD3C7] mb-2">$2.5M+</div>
-              <div className="text-lg opacity-90">Total Volume</div>
+              <div className="text-lg opacity-90">Volumen total</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-[#8DD3C7] mb-2">342</div>
-              <div className="text-lg opacity-90">Lenders</div>
+              <div className="text-lg opacity-90">Prestamistas</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-[#8DD3C7] mb-2">2.1%</div>
-              <div className="text-lg opacity-90">Default Rate</div>
+              <div className="text-lg opacity-90">Tasa de impago</div>
             </div>
           </div>
         </div>
 
         {/* CTA Section */}
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-[#333333] mb-6">Ready to Get Started?</h2>
+          <h2 className="text-3xl font-bold text-[#333333] mb-6">¿Listo para comenzar?</h2>
           <p className="text-xl text-[#333333]/80 mb-8 max-w-2xl mx-auto">
-            Join thousands of users who are already building their credit history and accessing
-            micro-loans through Sprout Protocol.
+            Únete a miles de usuarios que ya están construyendo su historial crediticio y accediendo
+            a micropréstamos a través de Sprout Protocol.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/app">
-              <button className="bg-[#006D77] hover:bg-[#006D77]/90 text-white text-lg px-8 py-4 rounded-lg flex items-center space-x-2 mx-auto sm:mx-0">
-                <span>Launch App</span>
+                <button className="bg-[#006D77] hover:bg-[#006D77]/90 text-white text-lg px-8 py-4 rounded-lg flex items-center space-x-2 mx-auto sm:mx-0">
+                <span>Iniciar aplicación</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </Link>
             <Link href="/for-partners">
-              <button className="bg-[#8DD3C7] hover:bg-[#8DD3C7]/90 text-[#333333] text-lg px-8 py-4 rounded-lg flex items-center space-x-2 mx-auto sm:mx-0">
+                <button className="bg-[#8DD3C7] hover:bg-[#8DD3C7]/90 text-[#333333] text-lg px-8 py-4 rounded-lg flex items-center space-x-2 mx-auto sm:mx-0">
                 <Users className="w-5 h-5" />
-                <span>For Partners</span>
+                <span>Para socios</span>
               </button>
             </Link>
           </div>

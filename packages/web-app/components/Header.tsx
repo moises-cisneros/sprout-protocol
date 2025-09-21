@@ -5,10 +5,6 @@ import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import dynamic from "next/dynamic"
-
-// Load the AppWalletButton dynamically to avoid client/server mismatch in server components
-const AppWalletButton = dynamic(() => import("@/components/AppWalletButton"), { ssr: false })
 
 export default function Header() {
     const pathname = usePathname()
@@ -20,9 +16,9 @@ export default function Header() {
     }
 
     const navigationItems = [
-        { name: "About", href: "/about" },
-        { name: "For Partners", href: "/partners" },
-        { name: "Contact", href: "/contact" },
+        { name: "Sobre", href: "/about" },
+        { name: "Para Socios", href: "/partners" },
+        { name: "Contacto", href: "/contact" },
     ]
 
     const handleLaunchApp = () => {
@@ -36,12 +32,7 @@ export default function Header() {
                 <div className="flex justify-between items-center h-16">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-2">
-                        <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                            <span className="text-primary-foreground font-bold text-sm">S</span>
-                        </div>
-                        <span className="font-bold text-xl text-foreground">
-                            Sprout Protocol
-                        </span>
+                        <img src="/Imagotipo_Sprout_Protocol.png" alt="Sprout Protocol" className="hidden sm:block h-12 object-contain" />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -62,9 +53,8 @@ export default function Header() {
                             onClick={handleLaunchApp}
                             className="bg-primary hover:bg-primary/90 text-primary-foreground"
                         >
-                            Lanzar App
+                            Abrir App
                         </Button>
-                        <AppWalletButton />
                     </nav>
 
                     {/* Mobile menu button */}
@@ -106,11 +96,8 @@ export default function Header() {
                                     }}
                                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                                 >
-                                    Lanzar App
+                                    Abrir App
                                 </Button>
-                                <div className="mt-2">
-                                    <AppWalletButton />
-                                </div>
                             </div>
                         </div>
                     </div>

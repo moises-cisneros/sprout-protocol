@@ -146,3 +146,64 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Animated background for app area */
+.app-animated-bg {
+  background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 30%, var(--secondary) 60%, var(--primary) 100%);
+  background-size: 600% 600%;
+  animation: appGradient 18s ease infinite;
+  opacity: 0.08;
+  filter: blur(40px);
+}
+
+@keyframes appGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glassy/translucent helpers used by app UI */
+.glassy {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(6,109,119,0.06);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+/* subtle focus and hover helpers for interactive elements */
+.ui-cta {
+  background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--secondary) 80%, black 10%));
+  color: var(--secondary-foreground);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--secondary) 35%, black 65%);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.ui-cta:hover { transform: translateY(-2px); }
+.ui-ghost { background: transparent; border: 1px solid color-mix(in srgb, var(--border) 60%, black 10%); }
+
+@keyframes appGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Header glass implemented via pseudo-element to avoid seam/line artifacts */
+.header-glass {
+  position: relative;
+  border: 1px solid transparent;
+}
+.header-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Ensure header floats above other content cleanly */
+header.sticky { padding-top: 0.25rem; }

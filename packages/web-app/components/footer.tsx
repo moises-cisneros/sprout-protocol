@@ -18,10 +18,8 @@ export function Footer() {
           {/* Brand Section */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">S</span>
-              </div>
-              <span className="text-2xl font-bold text-accent-500">Sprout Protocol</span>
+              <img src="/Isotipo_Sprout_Protocol.png" alt="Sprout" className="w-8 h-8 object-contain" />
+              <img src="/Imagotipo_Sprout_Protocol.png" alt="Sprout Protocol" className="h-6 object-contain" />
             </div>
             <p className="text-neutral-300 mb-4 max-w-md">
               Micro-préstamos descentralizados con scoring crediticio on-chain. 
@@ -38,7 +36,7 @@ export function Footer() {
                   href="/api-docs" 
                   className="text-neutral-300 hover:text-accent-500 transition-colors"
                 >
-                  API Documentation
+                  Documentación API
                 </Link>
               </li>
               <li>
@@ -99,19 +97,19 @@ export function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-neutral-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <div className="border-t border-neutral-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex space-x-6 mb-4 md:mb-0">
             <Link 
               href="/privacy" 
               className="text-neutral-400 hover:text-accent-500 transition-colors text-sm"
             >
-              Privacy Policy
+              Política de Privacidad
             </Link>
             <Link 
               href="/terms" 
               className="text-neutral-400 hover:text-accent-500 transition-colors text-sm"
             >
-              Terms of Service
+              Términos de Servicio
             </Link>
           </div>
           <p className="text-neutral-400 text-sm">

@@ -26,8 +26,8 @@ function Slider({
   return (
     <SliderPrimitive.Root
       data-slot="slider"
-      defaultValue={defaultValue}
-      value={value}
+      defaultValue={defaultValue ?? _values}
+      value={value ?? _values}
       min={min}
       max={max}
       className={cn(

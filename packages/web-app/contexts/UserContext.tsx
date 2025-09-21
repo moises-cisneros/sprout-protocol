@@ -80,3 +80,4 @@ export function UserProvider({ children }: UserProviderProps) {
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>
 }
+

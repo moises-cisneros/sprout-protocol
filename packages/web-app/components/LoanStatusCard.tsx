@@ -215,3 +215,4 @@ export function LoanStatusCard({ loan, className }: LoanStatusCardProps) {
     </Card>
   )
 }
+

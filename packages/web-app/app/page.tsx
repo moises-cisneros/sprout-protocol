@@ -3,112 +3,281 @@
 import Header from "@/components/Header"
 import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
+import {
+  Shield,
+  Zap,
+  Globe,
+  Lock,
+  TrendingUp,
+  CheckCircle,
+  ArrowRight
+} from "lucide-react"
+import Link from "next/link"
 
-export default function LandingPage() {
-  const handleLaunchApp = () => {
-    window.open('/app', '_blank', 'noopener,noreferrer')
-  }
-
+export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
 
-      {/* Hero Section */}
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        <div className="text-center max-w-5xl mx-auto">
-          <h1 className="text-heading text-neutral-800 mb-6 animate-fade-in">
-            Impulsa tu Liquidez con Micro-Préstamos Descentralizados
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Hero Section */}
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#333333] mb-6">
+            Sobre Sprout Protocol
           </h1>
-          <p className="text-subheading text-neutral-600 mb-8 animate-slide-up">
-            Accede a préstamos en USDT usando tu historial on-chain como garantía. 
-            Construido sobre EVM + Celestia para transparencia verificable.
+          <p className="text-xl md:text-2xl text-[#333333]/80 mb-8 max-w-4xl mx-auto">
+            Revolucionando los micro-préstamos a través de finanzas descentralizadas, construido sobre EVM + Celestia para
+            servicios financieros transparentes, seguros y accesibles.
           </p>
-          <button
-            onClick={handleLaunchApp}
-            className="btn-accent text-lg px-8 py-4 animate-slide-up"
-          >
-            Launch App
-          </button>
+        </div>
+
+        {/* Mission Section */}
+        <div className="mb-16">
+          <Card className="bg-[#006D77] text-white">
+            <CardContent className="p-12 text-center">
+              <h2 className="text-3xl font-bold mb-6">Nuestra Misión</h2>
+              <p className="text-xl opacity-90 max-w-4xl mx-auto">
+                Democratizar el acceso al crédito aprovechando la reputación y comportamiento on-chain,
+                permitiendo a cualquier persona con una wallet digital acceder a micro-préstamos sin las
+                barreras de la banca tradicional.
+              </p>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Features Grid */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 animate-fade-in">
-          <Card className="card hover:shadow-glow transition-all duration-300">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <Card className="bg-white border-none shadow-lg">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
-                  />
-                </svg>
+              <div className="w-16 h-16 bg-[#006D77] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-neutral-800 mb-2">Préstamos Instantáneos</h3>
-              <p className="text-neutral-600">Obtén préstamos de 0-400 USDT basados en tu score crediticio on-chain</p>
-            </CardContent>
-          </Card>
-
-          <Card className="card hover:shadow-glow transition-all duration-300">
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-secondary-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-800 mb-2">Score Crediticio Dinámico</h3>
-              <p className="text-neutral-600">
-                Evaluación basada en antigüedad de wallet, historial y comportamiento on-chain
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Seguridad Descentralizada</h3>
+              <p className="text-[#333333]/70">
+                Construido sobre blockchains compatibles con EVM con Celestia para disponibilidad de datos,
+                asegurando máxima seguridad y transparencia.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="card hover:shadow-glow transition-all duration-300">
+          <Card className="bg-white border-none shadow-lg">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
+              <div className="w-16 h-16 bg-[#FF6B35] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Zap className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold text-neutral-800 mb-2">Colateral Mínimo</h3>
-              <p className="text-neutral-600">Solo 20% de colateral en USDT con gestión automática de mora</p>
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Acceso Instantáneo</h3>
+              <p className="text-[#333333]/70">
+                Obtén aprobación para micro-préstamos en minutos usando tu reputación on-chain
+                en lugar de verificaciones de crédito tradicionales.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white border-none shadow-lg">
+            <CardContent className="p-8 text-center">
+              <div className="w-16 h-16 bg-[#8DD3C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Globe className="w-8 h-8 text-[#333333]" />
+              </div>
+              <h3 className="text-xl font-semibold text-[#333333] mb-2">Acceso Global</h3>
+              <p className="text-[#333333]/70">
+                Disponible para cualquier persona con conexión a internet y una wallet digital,
+                rompiendo las barreras geográficas.
+              </p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Stats Section */}
-        <div className="mt-20 bg-primary-500 rounded-2xl p-8 md:p-12 text-white">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Protocolo Confiable y Transparente</h2>
-            <p className="text-xl opacity-90">
-              Construido sobre tecnología blockchain para máxima seguridad y transparencia
-            </p>
+        {/* How It Works */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Cómo Funciona</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#006D77] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-white">1</span>
+              </div>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Conectar Wallet</h3>
+              <p className="text-[#333333]/70 text-sm">
+                Conecta tu wallet de Ethereum para acceder al protocolo
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#FF6B35] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-white">2</span>
+              </div>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Obtener Score</h3>
+              <p className="text-[#333333]/70 text-sm">
+                Nuestro algoritmo analiza tu comportamiento on-chain y asigna un puntaje crediticio
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#8DD3C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-[#333333]">3</span>
+              </div>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Solicitar Préstamo</h3>
+              <p className="text-[#333333]/70 text-sm">
+                Solicita un micro-préstamo hasta tu límite de crédito con 20% de colateral
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-white">4</span>
+              </div>
+              <h3 className="text-lg font-semibold text-[#333333] mb-2">Recibir Fondos</h3>
+              <p className="text-[#333333]/70 text-sm">
+                Recibe tu préstamo instantáneamente y comienza a construir tu historial crediticio
+              </p>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-accent-500 mb-2">400 USDT</div>
-              <div className="text-lg opacity-90">Préstamo Máximo</div>
+        </div>
+
+        {/* Technology Stack */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">Stack Tecnológico</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="bg-white border-none shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Lock className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Compatible con EVM</h3>
+                <p className="text-[#333333]/70 text-sm">
+                  Construido sobre blockchains compatibles con Ethereum para máxima compatibilidad
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-none shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Globe className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Integración con Celestia</h3>
+                <p className="text-[#333333]/70 text-sm">
+                  Aprovechando Celestia para disponibilidad de datos y arquitectura blockchain modular
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-none shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <TrendingUp className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#333333] mb-2">Smart Contracts</h3>
+                <p className="text-[#333333]/70 text-sm">
+                  Préstamos automatizados a través de smart contracts auditados
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Benefits */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold text-center text-[#333333] mb-12">¿Por qué Elegir Sprout?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Sin Historial Crediticio Requerido</h3>
+                  <p className="text-[#333333]/70">
+                    Tu comportamiento on-chain sirve como tu historial crediticio
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Transparente y Justo</h3>
+                  <p className="text-[#333333]/70">
+                    Todas las transacciones y algoritmos de puntuación son transparentes y verificables
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Bajas Comisiones</h3>
+                  <p className="text-[#333333]/70">
+                    Comisiones mínimas gracias a la automatización y eliminación de intermediarios
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Privacidad Preservada</h3>
+                  <p className="text-[#333333]/70">
+                    Solo se utilizan datos on-chain públicos, no se requiere información personal
+                  </p>
+                </div>
+              </div>
             </div>
-            <div>
-              <div className="text-4xl font-bold text-accent-500 mb-2">20%</div>
-              <div className="text-lg opacity-90">Colateral Requerido</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-accent-500 mb-2">15 días</div>
-              <div className="text-lg opacity-90">Período de Gracia</div>
+
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Proceso Automatizado</h3>
+                  <p className="text-[#333333]/70">
+                    Todo el proceso de préstamo es automatizado e instantáneo
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Construye Reputación</h3>
+                  <p className="text-[#333333]/70">
+                    Cada préstamo pagado mejora tu score y límites futuros
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Sin Fronteras</h3>
+                  <p className="text-[#333333]/70">
+                    Accesible desde cualquier lugar del mundo las 24/7
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <CheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold text-[#333333] mb-1">Código Abierto</h3>
+                  <p className="text-[#333333]/70">
+                    Protocolo completamente auditado y de código abierto
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center bg-gradient-to-r from-[#006D77] to-[#8DD3C7] rounded-2xl p-12 text-white">
+          <h2 className="text-3xl font-bold mb-4">¿Listo para comenzar?</h2>
+          <p className="text-xl opacity-90 mb-8">
+            Únete a la revolución de las finanzas descentralizadas y accede a micro-préstamos instantáneos
+          </p>
+          <Link 
+            href="/app" 
+            className="inline-flex items-center bg-white text-[#006D77] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors"
+          >
+            Lanzar App
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Link>
         </div>
       </main>
 

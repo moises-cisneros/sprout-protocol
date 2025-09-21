@@ -149,3 +149,5 @@ test.describe('Responsive Design', () => {
     await expect(page.getByText('Connect Your Wallet')).toBeVisible()
   })
 })
+
+

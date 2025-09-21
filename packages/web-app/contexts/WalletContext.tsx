@@ -101,6 +101,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
     checkConnection()
 
     // Listen for account changes (defensive: not all providers implement the same APIs)
+    let cleanup = () => {}
+
     if (window.ethereum) {
       const handleAccountsChanged = (accounts: string[]) => {
         if (accounts.length === 0) {
@@ -136,7 +138,7 @@ export function WalletProvider({ children }: WalletProviderProps) {
 
       addListenerSafe(window.ethereum, 'accountsChanged', handleAccountsChanged)
 
-      return () => {
+      cleanup = () => {
         // Defensive cleanup: try all removal variations and ignore errors
         try {
           removeListenerSafe(window.ethereum, 'accountsChanged', handleAccountsChanged)
@@ -145,6 +147,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
         }
       }
     }
+
+    return cleanup
   }, [])
 
   const value: WalletContextType = {
@@ -167,3 +171,4 @@ declare global {
     ethereum?: any
   }
 }
+

@@ -7,7 +7,7 @@ import { Slider } from '@/components/ui/slider'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
-import { Calculator, DollarSign, Clock, AlertTriangle } from 'lucide-react'
+import { Calculator, AlertTriangle } from 'lucide-react'
 import { useUser } from '@/contexts/UserContext'
 
 interface LoanCalculatorProps {
@@ -39,11 +39,13 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
   }, [loanAmount, duration])
 
   const handleAmountChange = (value: number[]) => {
-    setLoanAmount(Math.min(Math.max(value[0], minLoanAmount), maxLoanAmount))
+    const v = value && value[0] !== undefined ? value[0] : minLoanAmount
+    setLoanAmount(Math.min(Math.max(v, minLoanAmount), maxLoanAmount))
   }
 
   const handleDurationChange = (value: number[]) => {
-    setDuration(value[0])
+    const v = value && value[0] !== undefined ? value[0] : 7
+    setDuration(v)
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,14 +67,14 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
       <CardHeader>
         <CardTitle className="flex items-center space-x-2">
           <Calculator className="w-5 h-5" />
-          <span>Loan Calculator</span>
+          <span>Calculadora de Préstamo</span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Loan Amount */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label htmlFor="loan-amount">Loan Amount (USDT)</Label>
+            <Label htmlFor="loan-amount">Monto del Préstamo (USDT)</Label>
             <Badge variant="outline" className="text-xs">
               Max: {maxLoanAmount} USDT
             </Badge>
@@ -101,7 +103,7 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
             {isAmountExceeded && (
               <div className="flex items-center space-x-1 text-red-600 text-sm">
                 <AlertTriangle className="w-4 h-4" />
-                <span>Amount exceeds your credit limit</span>
+                <span>El monto excede tu límite de crédito</span>
               </div>
             )}
           </div>
@@ -109,7 +111,7 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
 
         {/* Duration */}
         <div className="space-y-3">
-          <Label htmlFor="duration">Duration (Days)</Label>
+          <Label htmlFor="duration">Plazo (días)</Label>
           <div className="space-y-2">
             <Slider
               value={[duration]}
@@ -129,29 +131,29 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
                 max={90}
                 className="w-24"
               />
-              <span className="text-sm text-gray-500">days</span>
+              <span className="text-sm text-gray-500">días</span>
             </div>
           </div>
         </div>
 
         {/* Loan Summary */}
         <div className="bg-gray-50 rounded-lg p-4 space-y-3">
-          <h4 className="font-semibold text-gray-900">Loan Summary</h4>
+          <h4 className="font-semibold text-gray-900">Resumen del Préstamo</h4>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-600">Principal:</span>
               <span className="font-medium">{loanAmount} USDT</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Interest Rate:</span>
+              <span className="text-gray-600">Tasa de Interés:</span>
               <span className="font-medium">{interestRate.toFixed(1)}%</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Duration:</span>
-              <span className="font-medium">{duration} days</span>
+              <span className="text-gray-600">Plazo:</span>
+              <span className="font-medium">{duration} días</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Collateral Required:</span>
+              <span className="text-gray-600">Colateral requerido:</span>
               <span className="font-medium">{collateralAmount.toFixed(2)} USDT</span>
             </div>
             <div className="border-t pt-2">
@@ -169,15 +171,16 @@ export function LoanCalculator({ onCalculate, className }: LoanCalculatorProps) 
           disabled={!isAmountValid || !user}
           className="w-full bg-[#006D77] hover:bg-[#006D77]/90 text-white"
         >
-          {user ? 'Calculate Loan' : 'Connect Wallet to Continue'}
+          {user ? 'Calcular Préstamo' : 'Conecta la Wallet para continuar'}
         </Button>
 
         {!user && (
           <p className="text-xs text-gray-500 text-center">
-            Connect your wallet to see your credit limit and calculate loans
+            Conecta tu wallet para ver tu límite de crédito y calcular préstamos
           </p>
         )}
       </CardContent>
     </Card>
   )
 }
+
