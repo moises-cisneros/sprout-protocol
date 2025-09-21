@@ -24,7 +24,7 @@ contract SproutMain is ISproutMain, ReentrancyGuard, Pausable, AccessControl {
     
     uint256 public constant COLLATERAL_RATIO = 20; // 20% collateral requirement
     uint256 public constant BASIS_POINTS = 10000;
-    uint256 public constant MAX_LOAN_AMOUNT = 10000 * 10**6; // 10,000 USDT max
+    uint256 public constant MAX_LOAN_AMOUNT = 400 * 10**6; // 400 USDT max (tier GOLD)
     uint256 public constant MIN_LOAN_AMOUNT = 100 * 10**6; // 100 USDT min
     
     // State variables

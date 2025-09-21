@@ -9,6 +9,8 @@
     "coverage": "hardhat coverage --config hardhat.config.js",
     "deploy:polygon": "hardhat run scripts/deploy.ts --network polygon --config hardhat.config.js",
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost --config hardhat.config.js",
+    "deploy:mantle:testnet": "hardhat run scripts/deploy-mantle.ts --network mantleTestnet --config hardhat.config.js",
+    "deploy:mantle:mainnet": "hardhat run scripts/deploy-mantle.ts --network mantleMainnet --config hardhat.config.js",
     "verify": "hardhat verify --config hardhat.config.js",
     "gas-report": "REPORT_GAS=true yarn hardhat test --config hardhat.config.js"
   },
@@ -34,6 +36,7 @@
     "@types/mocha": ">=9.1.0",
     "@types/node": ">=16.0.0",
     "chai": "^4.2.0",
+    "dotenv": "^17.2.2",
     "ethers": "^6.4.0",
     "hardhat": "^2.19.0",
     "hardhat-gas-reporter": "^1.0.9",

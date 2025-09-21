@@ -17,17 +17,18 @@ contract SproutReputation is ISproutReputation, ReentrancyGuard, Pausable, Acces
     bytes32 public constant OPERATOR_ROLE = keccak256("OPERATOR_ROLE");
     bytes32 public constant CELESTIA_ROLE = keccak256("CELESTIA_ROLE");
     
-    uint256 public constant MAX_CREDIT_SCORE = 850;
-    uint256 public constant MIN_CREDIT_SCORE = 300;
-    uint256 public constant CREDIT_SCORE_DECAY = 10; // Points lost per month of inactivity
+    uint256 public constant MAX_CREDIT_SCORE = 100;
+    uint256 public constant MIN_CREDIT_SCORE = 0;
+    uint256 public constant DEFAULT_CREDIT_SCORE = 60;
+    uint256 public constant CREDIT_SCORE_DECAY = 5; // Points lost per month of inactivity
     uint256 public constant REPAYMENT_BONUS = 5; // Points gained per successful repayment
-    uint256 public constant DEFAULT_PENALTY = 50; // Points lost per default
+    uint256 public constant DEFAULT_PENALTY = 20; // Points lost per default
 
     // State variables
     address public mainContract;
     address public celestiaContract;
-    uint256 public minCreditScore = 500;
-    uint256 public maxCreditScore = 850;
+    uint256 public minCreditScore = 60;
+    uint256 public maxCreditScore = 100;
     
     // Mappings
     mapping(address => CreditScore) public creditScores;
@@ -157,15 +158,25 @@ contract SproutReputation is ISproutReputation, ReentrancyGuard, Pausable, Acces
     }
 
     /**
-     * @dev Get user's credit score
+     * @dev Get user's credit score with default value
      * @param user User address
      * @return Credit score information
      */
     function getCreditScore(address user) external view override returns (CreditScore memory) {
         CreditScore memory score = creditScores[user];
         
+        // If user has no score, return default score
+        if (!score.isValid) {
+            return CreditScore({
+                score: DEFAULT_CREDIT_SCORE,
+                lastUpdated: block.timestamp,
+                dataHash: bytes32(0),
+                isValid: true
+            });
+        }
+        
         // Apply time-based decay if user has been inactive
-        if (score.isValid && lastActivity[user] > 0) {
+        if (lastActivity[user] > 0) {
             uint256 monthsInactive = (block.timestamp - lastActivity[user]) / (30 days);
             if (monthsInactive > 0) {
                 uint256 decay = monthsInactive * CREDIT_SCORE_DECAY;
@@ -178,6 +189,35 @@ contract SproutReputation is ISproutReputation, ReentrancyGuard, Pausable, Acces
         }
         
         return score;
+    }
+
+    /**
+     * @dev Get user's credit score as a simple number (0-100)
+     * @param user User address
+     * @return Credit score as uint256
+     */
+    function getCreditScoreValue(address user) external view returns (uint256) {
+        CreditScore memory score = creditScores[user];
+        
+        // If user has no score, return default score
+        if (!score.isValid) {
+            return DEFAULT_CREDIT_SCORE;
+        }
+        
+        // Apply time-based decay if user has been inactive
+        if (lastActivity[user] > 0) {
+            uint256 monthsInactive = (block.timestamp - lastActivity[user]) / (30 days);
+            if (monthsInactive > 0) {
+                uint256 decay = monthsInactive * CREDIT_SCORE_DECAY;
+                if (score.score > decay) {
+                    score.score -= decay;
+                } else {
+                    score.score = MIN_CREDIT_SCORE;
+                }
+            }
+        }
+        
+        return score.score;
     }
 
     /**

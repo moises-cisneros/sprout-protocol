@@ -65,6 +65,7 @@ interface ISproutReputation {
     ) external;
     
     function getCreditScore(address user) external view returns (CreditScore memory);
+    function getCreditScoreValue(address user) external view returns (uint256);
     function getReputationData(address user) external view returns (ReputationData memory);
     function verifyDataHash(address user, bytes32 dataHash) external view returns (bool);
     
