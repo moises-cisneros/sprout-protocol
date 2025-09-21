@@ -1,0 +1,28 @@
+{
+  "name": "@sprout/common",
+  "version": "1.0.0",
+  "description": "Common utilities and types for Sprout Protocol",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "types",
+    "utilities",
+    "shared"
+  ],
+  "author": "Sprout Protocol Team",
+  "license": "MIT",
+  "packageManager": "yarn@3.2.3",
+  "devDependencies": {
+    "@types/jest": "^29.5.8",
+    "@types/node": "^20.5.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.2.2"
+  }
+}
