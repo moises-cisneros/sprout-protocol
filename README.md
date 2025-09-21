@@ -467,3 +467,4 @@ Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](L
 **⚠️ Disclaimer**: Este software se proporciona "tal como está" para fines educativos y de desarrollo. Siempre realice pruebas exhaustivas y auditorías de seguridad antes de desplegar en mainnet.
 
 **🌱 Construyendo el futuro de las finanzas descentralizadas, un préstamo a la vez.**
+
