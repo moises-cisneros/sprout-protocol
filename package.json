@@ -1,0 +1,62 @@
+{
+  "name": "sprout-protocol",
+  "version": "1.0.0",
+  "description": "Sprout Protocol - Micro-Préstamos Descentralizados",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn dev:api\" \"yarn dev:web\"",
+    "dev:api": "yarn workspace @sprout/api dev",
+    "dev:web": "yarn workspace @sprout/web dev",
+    "dev:contracts": "yarn workspace @sprout/contracts compile && yarn workspace @sprout/contracts test",
+    "build": "yarn workspaces foreach --all run build",
+    "build:api": "yarn workspace @sprout/api build",
+    "build:web": "yarn workspace @sprout/web build",
+    "build:contracts": "yarn workspace @sprout/contracts compile",
+    "test": "yarn workspaces foreach --all run test",
+    "test:api": "yarn workspace @sprout/api test",
+    "test:web": "yarn workspace @sprout/web test",
+    "test:contracts": "yarn workspace @sprout/contracts test",
+    "test:e2e": "yarn workspace @sprout/web test:e2e",
+    "lint": "yarn workspaces foreach --all run lint",
+    "lint:fix": "yarn workspaces foreach --all run lint:fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml}\"",
+    "clean": "yarn workspaces foreach --all run clean && rimraf node_modules",
+    "type-check": "yarn workspaces foreach --all run type-check",
+    "deploy:contracts": "yarn workspace @sprout/contracts deploy:polygon",
+    "deploy:web": "yarn workspace @sprout/web deploy",
+    "postinstall": "husky install",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.0",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.53.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.0.2",
+    "prettier": "^3.0.3",
+    "rimraf": "^5.0.5",
+    "tsx": "^4.6.0",
+    "typescript": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "yarn@4.0.0",
+  "resolutions": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.5.0"
+  },
+  "volta": {
+    "node": "20.9.0",
+    "yarn": "4.0.0"
+  }
+}

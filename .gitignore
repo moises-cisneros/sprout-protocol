@@ -1,0 +1,65 @@
+# Logs
+logs/
+
+```ignore
+# Logs
+logs/
+
+# Runtime data
+pids/
+
+# Optional npm cache directory
+.npm/
+
+# IDE
+.vscode/
+.idea/
+
+# node_modules
+node_modules/
+
+# Environment variables
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+
+# yarn
+yarn-error.log
+yarn-debug.log*
+.yarn
+
+# lockfiles (keep package-lock or yarn.lock in repo by choice)
+# if you want to track yarn.lock, remove the following line
+# yarn.lock
+
+# Prisma
+prisma/dev.db
+prisma/migrations/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.cache/
+.vercel/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets and keys
+.env.example
+.keys
+*.key
+*.pem
+*.sqlite
+*.db
+.secret
+
+``` 
+

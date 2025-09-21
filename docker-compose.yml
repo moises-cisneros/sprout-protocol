@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sprout
+      POSTGRES_PASSWORD: sprout_dev
+      POSTGRES_DB: sprout_protocol
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/api/prisma/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - sprout-network
+
+  # Redis for caching and sessions
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    networks:
+      - sprout-network
+
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+      target: development
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://sprout:sprout_dev@postgres:5432/sprout_protocol
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev_jwt_secret_change_in_production
+      API_PORT: 3001
+    ports:
+      - '3001:3001'
+    volumes:
+      - ./packages/api:/app/packages/api:cached
+      - ./packages/common:/app/packages/common:cached
+      - /app/packages/api/node_modules
+      - /app/packages/common/node_modules
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - sprout-network
+    command: yarn dev
+
+  # Web Application
+  web:
+    build:
+      context: .
+      dockerfile: packages/web-app/Dockerfile
+      target: development
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: dev_nextauth_secret_change_in_production
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./packages/web-app:/app/packages/web-app:cached
+      - ./packages/common:/app/packages/common:cached
+      - /app/packages/web-app/node_modules
+      - /app/packages/common/node_modules
+    depends_on:
+      - api
+    networks:
+      - sprout-network
+    command: yarn dev
+
+  # Hardhat Local Network
+  hardhat:
+    build:
+      context: .
+      dockerfile: packages/contracts/Dockerfile
+      target: development
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+    ports:
+      - '8545:8545'
+    volumes:
+      - ./packages/contracts:/app/packages/contracts:cached
+      - /app/packages/contracts/node_modules
+    networks:
+      - sprout-network
+    command: yarn hardhat node --hostname 0.0.0.0
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  sprout-network:
+    driver: bridge
