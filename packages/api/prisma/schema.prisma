@@ -1,0 +1,124 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider  = "postgresql"
+    url       = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
+}
+
+model User {
+    id            String   @id @default(cuid())
+    walletAddress String   @unique
+    nonce         String?
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
+
+    // Relations
+    creditScores CreditScore[]
+    loans        Loan[]
+
+    @@map("users")
+}
+
+model CreditScore {
+    id           String   @id @default(cuid())
+    userId       String
+    score        Int      @db.SmallInt // 0-1000 range
+    factors      Json // Detailed breakdown of scoring factors
+    calculatedAt DateTime @default(now())
+
+    // Relations
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+    @@index([calculatedAt])
+    @@map("credit_scores")
+}
+
+enum LoanStatus {
+    PENDING
+    APPROVED
+    ACTIVE
+    REPAID
+    DEFAULTED
+    CANCELLED
+}
+
+model Loan {
+    id               String     @id @default(cuid())
+    userId           String
+    amount           Decimal    @db.Decimal(18, 6) // Amount in tokens
+    collateralAmount Decimal    @db.Decimal(18, 6) // Collateral amount
+    collateralToken  String // Token address for collateral
+    interestRate     Decimal    @db.Decimal(5, 4) // Interest rate as decimal (e.g., 0.0500 for 5%)
+    duration         Int // Loan duration in days
+    status           LoanStatus @default(PENDING)
+    txHash           String? // Transaction hash when loan is created on-chain
+    approvedAt       DateTime?
+    repaidAt         DateTime?
+    defaultedAt      DateTime?
+    createdAt        DateTime   @default(now())
+    updatedAt        DateTime   @updatedAt
+
+    // Relations
+    user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+    repayments LoanRepayment[]
+
+    @@index([userId])
+    @@index([status])
+    @@index([createdAt])
+    @@map("loans")
+}
+
+model LoanRepayment {
+    id       String   @id @default(cuid())
+    loanId   String
+    amount   Decimal  @db.Decimal(18, 6) // Repayment amount in tokens
+    txHash   String   @unique // Transaction hash for the repayment
+    repaidAt DateTime @default(now())
+
+    // Relations
+    loan Loan @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+    @@index([loanId])
+    @@index([repaidAt])
+    @@map("loan_repayments")
+}
+
+// Model for storing Celestia data availability hashes
+model CelestiaHash {
+    id          String   @id @default(cuid())
+    dataHash    String   @unique // Hash of the data stored in Celestia
+    height      BigInt // Celestia block height
+    namespace   String // Celestia namespace ID
+    dataType    String // Type of data (e.g., "credit_score", "loan_application")
+    referenceId String // Reference to the original data (userId, loanId, etc.)
+    createdAt   DateTime @default(now())
+
+    @@index([dataType, referenceId])
+    @@index([height])
+    @@map("celestia_hashes")
+}
+
+// Model for storing platform metrics and analytics
+model PlatformMetrics {
+    id                 String   @id @default(cuid())
+    date               DateTime @unique @db.Date
+    totalUsers         Int      @default(0)
+    totalLoans         Int      @default(0)
+    totalLoanAmount    Decimal  @default(0) @db.Decimal(18, 6)
+    activeLoans        Int      @default(0)
+    repaidLoans        Int      @default(0)
+    defaultedLoans     Int      @default(0)
+    averageCreditScore Decimal  @default(0) @db.Decimal(5, 2)
+    createdAt          DateTime @default(now())
+    updatedAt          DateTime @updatedAt
+
+    @@index([date])
+    @@map("platform_metrics")
+}

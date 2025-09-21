@@ -1,0 +1,53 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "module": "commonjs",
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "tsBuildInfoFile": "./dist/.tsbuildinfo",
+        "baseUrl": ".",
+        "paths": {
+            "@/*": [
+                "src/*"
+            ],
+            "@/types/*": [
+                "src/types/*"
+            ],
+            "@/utils/*": [
+                "src/utils/*"
+            ],
+            "@/services/*": [
+                "src/services/*"
+            ],
+            "@/controllers/*": [
+                "src/controllers/*"
+            ],
+            "@/middleware/*": [
+                "src/middleware/*"
+            ],
+            "@/routes/*": [
+                "src/routes/*"
+            ],
+            "@/config/*": [
+                "src/config/*"
+            ]
+        }
+    },
+    "include": [
+        "src/**/*",
+        "prisma/schema.prisma"
+    ],
+    "exclude": [
+        "dist",
+        "node_modules",
+        "**/*.test.ts",
+        "**/*.spec.ts"
+    ],
+    "references": [
+        {
+            "path": "../common"
+        }
+    ]
+}
