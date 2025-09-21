@@ -1,0 +1,49 @@
+{
+  "name": "@sprout/contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for Sprout Protocol - Decentralized micro-lending platform",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile --config hardhat.config.js",
+    "test": "yarn hardhat test --config hardhat.config.js",
+    "coverage": "hardhat coverage --config hardhat.config.js",
+    "deploy:polygon": "hardhat run scripts/deploy.ts --network polygon --config hardhat.config.js",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost --config hardhat.config.js",
+    "verify": "hardhat verify --config hardhat.config.js",
+    "gas-report": "REPORT_GAS=true yarn hardhat test --config hardhat.config.js"
+  },
+  "keywords": [
+    "defi",
+    "lending",
+    "micro-lending",
+    "polygon",
+    "ethereum"
+  ],
+  "author": "Sprout Protocol Team",
+  "license": "MIT",
+  "packageManager": "yarn@3.2.3",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.2",
+    "@nomicfoundation/hardhat-ethers": "^3.0.5",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.8",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.0.0",
+    "@types/chai": "^4.3.5",
+    "@types/mocha": ">=9.1.0",
+    "@types/node": ">=16.0.0",
+    "chai": "^4.2.0",
+    "ethers": "^6.4.0",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5",
+    "ts-node": "^10.9.2",
+    "typechain": "^8.3.0",
+    "typescript": ">=4.5.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "@openzeppelin/contracts-upgradeable": "^5.0.0"
+  }
+}
